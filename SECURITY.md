@@ -22,5 +22,16 @@ The website or app under test is untrusted: it can show text written to steer an
 What the plugin cannot enforce: Claude Code's permissions are the user's. Allow
 `Bash(python3 */android/pta.py:*)` for testers and keep raw `adb` behind a prompt.
 
-Known upstream issues this project designed around are listed in the README, section
-"What is different from the original projects".
+## Designed around
+
+Gaps in the original projects that this one closes:
+
+- Android agents there could run any `adb` command (`Bash(adb:*)`). Here they get `pta`
+  only, with a fixed list of actions.
+- Their Android runs used a throwaway CI emulator, so device settings did not matter. Here
+  the device is yours: `pta stop` puts text size, theme and app language back.
+- `pta` keeps its run state outside the tester's folder and checks every value before it
+  reaches the device, so a tester cannot change what `stop` restores.
+- The mobile project's local dashboard needed fixes against DNS rebinding, unauthenticated
+  API calls and scripts in screenshot SVGs. This project has no server: reports are static
+  files.
