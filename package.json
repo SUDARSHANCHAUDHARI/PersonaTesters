@@ -1,0 +1,22 @@
+{
+  "name": "persona-testers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI testers that use your website or Android app like real people, from your own Claude Code. Based on mobile-agent-testers and web-agent-testers by Pierre Raffalli.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "personas": "python3 scripts/check_personas.py",
+    "wat": "node web/scripts/wat.ts",
+    "check": "npm run typecheck && npm run personas"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  }
+}
