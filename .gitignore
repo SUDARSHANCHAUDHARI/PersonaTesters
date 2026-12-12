@@ -1,0 +1,39 @@
+# Dependencies and build output
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/
+
+# Test runs: screenshots, reports and traces of the app under test stay local
+results/
+runs/
+persona-testers/
+test-results/
+playwright-report/
+
+# Local tool home (Playwright and browsers when WAT_HOME / PLAYWRIGHT_BROWSERS_PATH point here)
+.pt-home/
+
+# Local config and secrets
+.env
+.env.*
+!.env.example
+accounts.local.json
+*.local.md
+*.local.json
+.claude/settings.local.json
+signin/
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# App builds under test: never commit someone's APK
+*.apk
+*.aab
+
+# Tool artifacts
+graphify-out/
+.DS_Store
