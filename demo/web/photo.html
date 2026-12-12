@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your tea photos - Pebble Tea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">Pebble Tea</a><a href="cart.html" id="cart-link" data-testid="cart-link">Cart (0)</a></header>
+<main>
+  <h1>Show us your cup</h1>
+  <p>Send us a photo of your tea. Each month we show a few of them on this page.</p>
+  <form id="share">
+    <!-- The file field is hidden: the label, styled as a button, opens the file picker, as on many sites -->
+    <input type="file" id="photo" accept="image/png,image/jpeg" class="hidden-file">
+    <label for="photo" class="file-button">Choose a photo</label>
+    <p id="chosen" class="note">No photo chosen yet.</p>
+    <img id="preview" class="preview" alt="Your photo" hidden>
+    <label for="caption">A few words about it</label>
+    <input id="caption" type="text">
+    <button type="submit">Send the photo</button>
+  </form>
+  <p id="sent" role="status"></p>
+</main>
+<footer>Pebble Tea is a made-up shop used to show web-agent-testers. Nothing is sold.</footer>
+<script src="shop.js"></script>
+<script>
+  const photo = document.getElementById("photo");
+  const preview = document.getElementById("preview");
+  // The size in pixels shows that the file itself arrived, not only its name
+  photo.addEventListener("change", () => {
+    const file = photo.files[0];
+    if (!file) return;
+    preview.onload = () => {
+      document.getElementById("chosen").textContent = `Chosen: ${file.name} (${preview.naturalWidth} x ${preview.naturalHeight} pixels)`;
+      preview.hidden = false;
+    };
+    preview.onerror = () => {
+      document.getElementById("chosen").textContent = `${file.name} is not a photo we can read: choose a PNG or JPEG file.`;
+    };
+    preview.src = URL.createObjectURL(file);
+  });
+  document.getElementById("share").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const file = photo.files[0];
+    document.getElementById("sent").textContent = file ? `Thanks, ${file.name} is sent. We may show it here next month.` : "Choose a photo first.";
+  });
+</script>
+</body>
+</html>
