@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Pebble Tea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">Pebble Tea</a><a href="cart.html" id="cart-link" data-testid="cart-link">Cart (0)</a></header>
+<main>
+  <h1>Sign in</h1>
+  <form id="signin">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+  </form>
+  <form id="code-form" hidden>
+    <p>We sent a code to <strong id="sent-to"></strong>. It works once.</p>
+    <label for="code">Code</label>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" required>
+    <button type="submit">Check the code</button>
+  </form>
+  <p id="problem" role="alert"></p>
+</main>
+<footer>Pebble Tea is a made-up shop used to show web-agent-testers. Nothing is sold, and its accounts are made up.</footer>
+<script src="shop.js"></script>
+<script src="account.js"></script>
+</body>
+</html>

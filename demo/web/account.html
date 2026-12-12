@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account - Pebble Tea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">Pebble Tea</a><a href="cart.html" id="cart-link" data-testid="cart-link">Cart (0)</a></header>
+<main id="account">
+  <h1>Your account</h1>
+  <div id="signed-in" hidden>
+    <p>Signed in as <strong id="who"></strong></p>
+    <button type="button" id="sign-out">Sign out</button>
+  </div>
+  <div id="signed-out" hidden>
+    <p>You are not signed in.</p>
+    <p class="links"><a href="signin.html">Sign in</a></p>
+  </div>
+</main>
+<footer>Pebble Tea is a made-up shop used to show web-agent-testers. Nothing is sold, and its accounts are made up.</footer>
+<script src="shop.js"></script>
+<script src="account.js"></script>
+</body>
+</html>
