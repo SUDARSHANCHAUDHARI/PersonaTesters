@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat - Pebble Tea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Chat with Pebble Tea</h1>
+  <form id="chat">
+    <label for="message">Your message</label>
+    <textarea id="message" rows="4" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</main>
+<script>
+  // Once the message is sent, the window tells the page that opened it, then closes itself
+  document.getElementById("chat").addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (window.opener) window.opener.postMessage("chat-sent", location.origin);
+    window.close();
+  });
+</script>
+</body>
+</html>

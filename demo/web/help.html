@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help - Pebble Tea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">Pebble Tea</a><a href="cart.html" id="cart-link" data-testid="cart-link">Cart (0)</a></header>
+<main>
+  <h1>Questions before you order</h1>
+  <p>Free delivery from two bags. The details are in our <a href="terms.html" target="_blank">delivery terms</a>, which open in a new tab.</p>
+  <h2>Still a question?</h2>
+  <p>Write to our tea team in a small chat window.</p>
+  <button type="button" id="chat">Chat with us</button>
+  <p id="chat-status" role="status"></p>
+</main>
+<footer>Pebble Tea is a made-up shop used to show web-agent-testers. Nothing is sold.</footer>
+<script src="shop.js"></script>
+<script>
+  // The chat opens in a popup window, which tells this page when the message is sent, then closes itself
+  document.getElementById("chat").addEventListener("click", () => {
+    window.open("chat.html", "pebble-chat", "popup,width=420,height=560");
+  });
+  addEventListener("message", (event) => {
+    if (event.origin !== location.origin || event.data !== "chat-sent") return;
+    document.getElementById("chat-status").textContent = "Thanks for your message. We answer by email within a day.";
+  });
+</script>
+</body>
+</html>

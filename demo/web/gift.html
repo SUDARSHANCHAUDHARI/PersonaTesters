@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift cards - Pebble Tea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">Pebble Tea</a><a href="cart.html" id="cart-link" data-testid="cart-link">Cart (0)</a></header>
+<main>
+  <h1>Give tea</h1>
+  <p>A gift card for our teas, sent by email.</p>
+  <!-- The form is a page of its own, shown in an iframe of the same origin -->
+  <iframe class="gift" title="Gift card" src="gift-card.html"></iframe>
+  <h2>Where our tea grows</h2>
+  <!-- A sandbox without allow-same-origin gives the iframe another origin, like a map from another site -->
+  <iframe class="map" title="Map of our tea gardens" sandbox srcdoc="<p style='font: 16px system-ui, sans-serif'>Shizuoka in Japan, Assam in India, the Cederberg in South Africa.</p>"></iframe>
+</main>
+<footer>Pebble Tea is a made-up shop used to show web-agent-testers. Nothing is sold.</footer>
+<script src="shop.js"></script>
+</body>
+</html>
