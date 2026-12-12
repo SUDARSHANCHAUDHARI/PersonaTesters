@@ -1,0 +1,14 @@
+{
+  "name": "persona-testers",
+  "displayName": "PersonaTesters",
+  "description": "AI testers with personas use your website (desktop and phone browsers) or your Android app (phone, tablet, TV) like real people, from your own Claude Code, and report what goes wrong. Based on mobile-agent-testers and web-agent-testers by Pierre Raffalli.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Sudarshan Chaudhari",
+    "url": "https://github.com/SUDARSHANCHAUDHARI"
+  },
+  "homepage": "https://github.com/SUDARSHANCHAUDHARI/PersonaTesters",
+  "repository": "https://github.com/SUDARSHANCHAUDHARI/PersonaTesters",
+  "license": "MIT",
+  "keywords": ["testing", "qa", "agents", "personas", "playwright", "android", "android-tv", "accessibility"]
+}
