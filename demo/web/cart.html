@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your cart - Pebble Tea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">Pebble Tea</a><a href="cart.html" id="cart-link" data-testid="cart-link">Cart (0)</a></header>
+<main>
+  <h1>Your cart</h1>
+  <ul id="items"></ul>
+  <p id="empty">Your cart is empty.</p>
+  <form id="order" hidden>
+    <label for="email">Email for the receipt</label>
+    <input id="email" type="email" required>
+    <button type="submit">Place order</button>
+  </form>
+  <p id="thanks" role="status" hidden>Thank you! Your order is on its way.</p>
+</main>
+<footer>Pebble Tea is a made-up shop used to show web-agent-testers. Nothing is sold.</footer>
+<script src="shop.js"></script>
+</body>
+</html>
