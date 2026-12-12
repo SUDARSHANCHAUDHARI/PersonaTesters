@@ -1,0 +1,12 @@
+{
+  "name": "persona-testers",
+  "description": "AI persona testers for websites and Android apps, run from your own Claude Code",
+  "owner": { "name": "SUDARSHANCHAUDHARI" },
+  "plugins": [
+    {
+      "name": "persona-testers",
+      "source": "./",
+      "description": "Persona testers for a website (Playwright) or an Android app (adb, phone, tablet, TV), one agent per persona, with a merged report"
+    }
+  ]
+}
