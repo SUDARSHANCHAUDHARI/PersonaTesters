@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rank our teas - Pebble Tea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">Pebble Tea</a><a href="cart.html" id="cart-link" data-testid="cart-link">Cart (0)</a></header>
+<main>
+  <h1>Rank our teas</h1>
+  <p>Which tea do you like best? Drag a tea onto another one to take its place, then save your ranking.</p>
+  <ol id="ranking" class="ranking">
+    <li draggable="true" data-tea="Assam">Assam</li>
+    <li draggable="true" data-tea="Sencha">Sencha</li>
+    <li draggable="true" data-tea="Rooibos">Rooibos</li>
+    <li draggable="true" data-tea="Earl Grey">Earl Grey</li>
+  </ol>
+  <button type="button" id="save">Save my ranking</button>
+  <p id="saved" role="status"></p>
+</main>
+<footer>Pebble Tea is a made-up shop used to show web-agent-testers. Nothing is sold.</footer>
+<script src="shop.js"></script>
+<script>
+  // HTML drag and drop (draggable, dragstart, dragover, drop), as many sortable lists use it
+  const list = document.getElementById("ranking");
+  let dragged = null;
+  list.addEventListener("dragstart", (event) => {
+    dragged = event.target.closest("li");
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", dragged.dataset.tea); // Firefox starts a drag only with data
+    dragged.classList.add("dragging");
+  });
+  list.addEventListener("dragend", () => {
+    if (dragged) dragged.classList.remove("dragging");
+    dragged = null;
+  });
+  list.addEventListener("dragover", (event) => {
+    if (dragged && event.target.closest("li")) event.preventDefault(); // allows the drop
+  });
+  list.addEventListener("drop", (event) => {
+    event.preventDefault();
+    const target = event.target.closest("li");
+    if (!dragged || !target || target === dragged) return;
+    const items = Array.from(list.children);
+    // The dragged tea takes the place of the one it is dropped on; the others move by one
+    list.insertBefore(dragged, items.indexOf(dragged) < items.indexOf(target) ? target.nextSibling : target);
+  });
+  document.getElementById("save").addEventListener("click", () => {
+    const teas = Array.from(list.children).map((li, i) => `${i + 1}. ${li.dataset.tea}`);
+    document.getElementById("saved").textContent = `Your ranking is saved: ${teas.join(", ")}.`;
+  });
+</script>
+</body>
+</html>
