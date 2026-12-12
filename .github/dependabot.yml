@@ -1,0 +1,9 @@
+version: 2
+# Security updates come from the repo setting. github-actions gets version updates;
+# npm is version-updated by Renovate, so it is not listed here (no duplicate PRs).
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
