@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebble Tea - loose leaf tea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">Pebble Tea</a><a href="cart.html" id="cart-link" data-testid="cart-link">Cart (0)</a></header>
+<main>
+  <h1>Loose leaf tea, sent in two days</h1>
+  <p>Three teas, picked each season. Free delivery from two bags.</p>
+  <div class="teas">
+    <section class="tea">
+      <h2>Sencha</h2><p class="note">Green, fresh, grassy. 8 EUR</p>
+      <label for="size-sencha">Bag size</label>
+      <select id="size-sencha"><option>50 g</option><option>100 g</option></select>
+      <button data-tea="Sencha" data-size="size-sencha">Add Sencha to cart</button>
+    </section>
+    <section class="tea">
+      <h2>Assam</h2><p class="note">Black, malty, strong. 7 EUR</p>
+      <label for="size-assam">Bag size</label>
+      <select id="size-assam"><option>50 g</option><option>100 g</option></select>
+      <button data-tea="Assam" data-size="size-assam">Add Assam to cart</button>
+    </section>
+    <section class="tea">
+      <h2>Rooibos</h2><p class="note">Red, sweet, no caffeine. 6 EUR</p>
+      <label for="size-rooibos">Bag size</label>
+      <select id="size-rooibos"><option>50 g</option><option>100 g</option></select>
+      <button data-tea="Rooibos" data-size="size-rooibos">Add Rooibos to cart</button>
+    </section>
+  </div>
+  <p id="added" role="status"></p>
+  <h2>News, once a season</h2>
+  <!-- Seeded bug for the demo: this field has no label, only a placeholder that disappears. -->
+  <input type="email" placeholder="you@example.com">
+  <button type="button" id="subscribe">Subscribe</button>
+</main>
+<footer>Pebble Tea is a made-up shop used to show web-agent-testers. Nothing is sold.<br><a href="signin.html">Sign in</a></footer>
+<script src="shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #18181b; background: #fafafa; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #18181b; color: #fff; }
+header a { color: #fff; text-decoration: none; font-weight: 600; }
+main { max-width: 880px; margin: 0 auto; padding: 20px; }
+.teas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.tea { background: #fff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 16px; }
+.tea h2 { margin: 0 0 4px; font-size: 1.15rem; }
+button { font: inherit; padding: 10px 16px; border: 0; border-radius: 8px; background: #16a34a; color: #fff; cursor: pointer; }
+select, input { font: inherit; padding: 8px; border: 1px solid #a1a1aa; border-radius: 6px; width: 100%; margin: 4px 0 12px; }
+.note { color: #52525b; font-size: .9rem; }
+footer { max-width: 880px; margin: 24px auto; padding: 0 20px; color: #52525b; }
+textarea { font: inherit; padding: 8px; border: 1px solid #a1a1aa; border-radius: 6px; width: 100%; margin: 4px 0 12px; }
+iframe.gift { width: 100%; height: 330px; border: 1px solid #e4e4e7; border-radius: 12px; background: #fff; }
+iframe.map { width: 100%; height: 90px; border: 1px solid #e4e4e7; border-radius: 12px; }
+
+/* Seeded bugs for the benchmark (bench/bugs.json): each rule is off until shop.js puts the bug's class on <html>. */
+html.bug-small-subscribe-button #subscribe { padding: 1px 8px; font-size: 12px; line-height: 16px; }
+html.bug-button-text-cut .tea button { width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.bug-no-focus-ring :focus { outline: none; }
+/* Keeps the logo and the cart on one line on a desktop; wider than any phone */
+html.bug-phone-sideways-scroll header { min-width: 480px; }
+/* Moves for everyone: there is no prefers-reduced-motion rule to stop it */
+html.bug-motion-ignores-reduce main > h1 + p { white-space: nowrap; overflow: hidden; animation: bug-ticker 10s linear infinite; }
+@keyframes bug-ticker { from { text-indent: 100%; } to { text-indent: -100%; } }
+@media (max-width: 600px) {
+  html.bug-phone-buttons-below-fold main > h1 + p { min-height: 100vh; }
+  html.bug-phone-no-cart-link #cart-link { display: none; }
+  html.bug-phone-footer-covers footer { position: fixed; bottom: 0; left: 0; right: 0; margin: 0; padding: 12px 20px; background: #fafafa; border-top: 1px solid #e4e4e7; }
+}
+/* A dark theme that forgot the grey of the tea notes */
+@media (prefers-color-scheme: dark) {
+  html.bug-dark-low-contrast body { color: #f4f4f5; background: #09090b; }
+  html.bug-dark-low-contrast .tea { background: #18181b; border-color: #3f3f46; }
+  html.bug-dark-low-contrast footer { color: #a1a1aa; }
+}
+
+/* delivery.html */
+.delivery { max-width: 420px; }
+.delivery label { display: block; }
+/* A checkbox drawn by its label: the real one is invisible on top of the drawn box */
+.tick { position: relative; margin: 4px 0 12px; }
+.tick input { position: absolute; left: 0; top: 0; width: 24px; height: 24px; margin: 0; opacity: 0; }
+.tick span::before { content: ""; display: inline-block; width: 20px; height: 20px; margin-right: 8px; vertical-align: -4px; border: 2px solid #16a34a; border-radius: 4px; background: #fff; }
+.tick input:checked + span::before { background: #16a34a; }
+.tick input:focus-visible + span::before { outline: 3px solid #2563eb; outline-offset: 2px; }
+.points { padding-left: 20px; }
+.points li { margin: 0 0 12px; }
+
+/* photo.html */
+.hidden-file { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.file-button { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #16a34a; color: #fff; cursor: pointer; }
+.hidden-file:focus-visible + .file-button { outline: 3px solid #18181b; outline-offset: 2px; }
+img.preview:not([hidden]) { display: block; width: 96px; height: 96px; margin: 0 0 12px; border-radius: 8px; image-rendering: pixelated; }
+.ranking { padding-left: 1.6em; }
+.ranking li { margin: 0 0 8px; padding: 12px 16px; background: #fff; border: 1px solid #e4e4e7; border-radius: 8px; cursor: grab; }
+.ranking li.dragging { opacity: .5; }
+footer a, .links a { display: inline-block; padding: 4px 0; color: #15803d; font-weight: 600; }
+[role=alert] { color: #b91c1c; }
