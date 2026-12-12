@@ -1,0 +1,135 @@
+[
+  {
+    "id": "maya",
+    "platforms": [
+      "web",
+      "android"
+    ],
+    "profile": "Office manager, 44, careful, reads every label before she taps, compares options before deciding.",
+    "goal": "Understand what the product does, then finish the main task end to end.",
+    "locale": "en-GB",
+    "theme": "light",
+    "web": {
+      "device": "Desktop Chrome"
+    },
+    "android": {
+      "form": "phone",
+      "font_scale": 1.0
+    }
+  },
+  {
+    "id": "omar",
+    "platforms": [
+      "web",
+      "android"
+    ],
+    "profile": "Delivery driver, 31, uses a small old phone between jobs, has two minutes at most, skips every long text.",
+    "goal": "Reach the main feature as fast as possible and say what slowed him down.",
+    "locale": "en-US",
+    "theme": "light",
+    "web": {
+      "device": "iPhone SE"
+    },
+    "android": {
+      "form": "phone",
+      "font_scale": 1.0
+    }
+  },
+  {
+    "id": "noor",
+    "platforms": [
+      "web",
+      "android"
+    ],
+    "profile": "Pharmacist, 37, reads Arabic, expects every screen to flow right to left.",
+    "goal": "Do the main task end to end and check that text, icons and arrows are mirrored.",
+    "locale": "ar-EG",
+    "theme": "light",
+    "web": {
+      "device": "Pixel 7"
+    },
+    "android": {
+      "form": "phone",
+      "font_scale": 1.15
+    }
+  },
+  {
+    "id": "walter",
+    "platforms": [
+      "web",
+      "android"
+    ],
+    "profile": "Retired bus driver, 72, low vision, uses the largest text size and high contrast.",
+    "goal": "Read every screen and finish one task without zooming.",
+    "locale": "en-US",
+    "theme": "light",
+    "increase_contrast": true,
+    "web": {
+      "device": "Desktop Chrome"
+    },
+    "android": {
+      "form": "phone",
+      "font_scale": 2.0
+    }
+  },
+  {
+    "id": "hana",
+    "platforms": [
+      "web",
+      "android"
+    ],
+    "profile": "Night-shift nurse, 29, reads Japanese, dark mode everywhere, one hand, uses the product in short breaks.",
+    "goal": "Finish the main task in short sessions, leaving and coming back.",
+    "locale": "ja-JP",
+    "theme": "dark",
+    "web": {
+      "device": "iPhone 15 Pro Max"
+    },
+    "android": {
+      "form": "phone",
+      "font_scale": 1.0
+    }
+  },
+  {
+    "id": "felix",
+    "platforms": [
+      "web"
+    ],
+    "profile": "Software tester, 50, keyboard only, never touches the mouse, notices where focus goes.",
+    "goal": "Reach and finish the main task with the keyboard alone, noting where focus is lost or hidden.",
+    "locale": "de-DE",
+    "theme": "dark",
+    "reduce_motion": true,
+    "web": {
+      "device": "Desktop Firefox"
+    }
+  },
+  {
+    "id": "sofia",
+    "platforms": [
+      "android"
+    ],
+    "profile": "Teacher, 46, reads Spanish, uses the family tablet on the sofa.",
+    "goal": "Use the main feature on the big screen and judge whether the layout uses the space.",
+    "locale": "es-ES",
+    "theme": "light",
+    "android": {
+      "form": "tablet",
+      "font_scale": 1.0
+    }
+  },
+  {
+    "id": "raj",
+    "platforms": [
+      "android"
+    ],
+    "profile": "Shop owner, 55, sets up the screen in his shop from across the room with a TV remote, no touch, no keyboard.",
+    "goal": "Reach every setting and the main screen with the remote's arrows, OK and Back only.",
+    "locale": "en-IN",
+    "theme": "dark",
+    "android": {
+      "form": "tv",
+      "font_scale": 1.0
+    }
+  }
+]
