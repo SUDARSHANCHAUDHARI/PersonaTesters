@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift card - Pebble Tea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <form id="gift">
+    <label for="amount">Amount</label>
+    <select id="amount"><option>10 EUR</option><option>25 EUR</option><option>50 EUR</option></select>
+    <label for="to">Their email</label>
+    <input id="to" type="email" required>
+    <button type="submit">Add the gift card to the cart</button>
+  </form>
+  <p id="done" role="status"></p>
+</main>
+<script>
+  // Shown in an iframe of gift.html: same origin, so it shares the cart with the shop
+  document.getElementById("gift").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const amount = document.getElementById("amount").value;
+    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    localStorage.setItem("cart", JSON.stringify([...cart, `Gift card, ${amount}`]));
+    document.getElementById("done").textContent = `A gift card of ${amount} is in your cart.`;
+  });
+</script>
+</body>
+</html>
