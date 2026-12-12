@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea to talk over
+    url: https://github.com/SUDARSHANCHAUDHARI/PersonaTesters/discussions
+    about: Ask how to use it or share a run in Discussions.
+  - name: Security problem
+    url: https://github.com/SUDARSHANCHAUDHARI/PersonaTesters/security/advisories/new
+    about: Report it privately. Please do not open a public issue.

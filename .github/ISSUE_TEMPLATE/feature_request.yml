@@ -1,0 +1,22 @@
+name: Feature or persona idea
+description: A new persona, a new check, or something the testers should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would it help with
+      description: The kind of user or problem the testers miss today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: For a persona, give its device, language, text size, theme and goal, as in personas.json.
+    validations:
+      required: true
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else
