@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose your delivery - Pebble Tea</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html">Pebble Tea</a><a href="cart.html" id="cart-link" data-testid="cart-link">Cart (0)</a></header>
+<main>
+  <h1>Choose your delivery</h1>
+  <p>We deliver on weekdays, in two-hour slots. You can also pick up your tea at one of our points.</p>
+  <form id="delivery" class="delivery">
+    <label for="day">Delivery day</label>
+    <input id="day" type="date" required>
+    <label for="slot">Time slot</label>
+    <select id="slot" required>
+      <option value="">Choose a slot</option>
+      <option>8:00 - 10:00</option>
+      <option>10:00 - 12:00</option>
+      <option>14:00 - 16:00</option>
+      <option>18:00 - 20:00</option>
+    </select>
+    <label class="tick"><input type="checkbox" id="gift"><span>Gift wrap (2 EUR)</span></label>
+    <label for="note">Note for the driver</label>
+    <textarea id="note" rows="3"></textarea>
+    <button type="submit">Confirm delivery</button>
+  </form>
+  <p id="summary" role="status"></p>
+  <h2>Pick-up points</h2>
+  <ul class="points">
+    <li><strong>Corner Books</strong>, 2 Mill Lane. Mon-Sat 9:00-18:00</li>
+    <li><strong>Lantern Bakery</strong>, 15 Harbour Street. Tue-Sun 7:00-14:00</li>
+    <li><strong>Green Bike Repairs</strong>, 8 Station Road. Mon-Fri 8:00-19:00</li>
+    <li><strong>Mapleton Library</strong>, 1 Park Square. Mon-Sat 10:00-17:00</li>
+    <li><strong>The Kettle Cafe</strong>, 44 High Street. Every day 8:00-20:00</li>
+    <li><strong>Riverside Pharmacy</strong>, 3 Quay Walk. Mon-Fri 9:00-18:30</li>
+    <li><strong>Hilltop Post Office</strong>, 27 Church Road. Mon-Sat 9:00-17:30</li>
+    <li><strong>Blue Door Florist</strong>, 6 Garden Row. Tue-Sat 9:00-17:00</li>
+    <li><strong>Northgate Launderette</strong>, 90 North Street. Every day 7:00-21:00</li>
+    <li><strong>Oak Tree Grocer</strong>, 12 Elm Avenue. Mon-Sat 8:00-20:00</li>
+    <li><strong>Seaview Newsagent</strong>, 5 Promenade. Every day 6:00-13:00</li>
+    <li><strong>Westfield Hardware</strong>, 61 Market Street. Mon-Sat 8:30-17:30</li>
+  </ul>
+</main>
+<footer>Pebble Tea is a made-up shop used to show web-agent-testers. Nothing is sold.</footer>
+<script src="shop.js"></script>
+<script src="delivery.js"></script>
+</body>
+</html>
