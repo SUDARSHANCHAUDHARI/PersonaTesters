@@ -1,0 +1,24 @@
+PersonaTesters
+Copyright (c) 2026 Sudarshan Chaudhari
+https://github.com/SUDARSHANCHAUDHARI/PersonaTesters
+
+This project is based on, and contains code adapted from, two projects by
+Pierre Raffalli, both released under the MIT license:
+
+- mobile-agent-testers
+  Copyright (c) 2026 Pierre Raffalli
+  https://github.com/pierridotite/mobile-agent-testers
+
+- web-agent-testers
+  Copyright (c) 2026 Pierre Raffalli
+  https://github.com/pierridotite/web-agent-testers
+
+The persona-tester idea, the agent briefs and the Explore-Compile-Replay (ECR)
+trace format come from that work. ECR paper:
+https://doi.org/10.5281/zenodo.24565285
+
+Source files adapted from those projects keep a header that names the original
+file. The demo shop in demo/web/ is copied unchanged from web-agent-testers'
+demo-site/ and is credited in demo/README.md. The personas in personas.json are
+our own, modelled on the persona set of mobile-agent-testers.
+The MIT license text in LICENSE applies to the whole project.
